@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0 0 15px;
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+        }
+        label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 3px;
+            display: block;
+        }
+        input, select {
+            width: 100%;
+            padding: 6px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="number"] {
+            max-width: 100px; /* Smaller inputs for numbers */
+        }
+        button {
+            grid-column: span 2;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result, .error {
+            grid-column: span 2;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .result {
+            background: #e6f4ea;
+            border: 1px solid #4CAF50;
+        }
+        .result h2 {
+            font-size: 18px;
+            color: #4CAF50;
+            margin: 0 0 5px;
+        }
+        .result p {
+            font-size: 16px;
+            color: #333;
+            margin: 0;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+            color: #dc3545;
+            font-size: 14px;
+        }
+        @media (max-width: 600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+            button, .result, .error {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Churn Prediction</h1>
+        <form method="POST">
+            <div>
+                <label for="gender">Gender (0: Female, 1: Male)</label>
+                <input type="number" id="gender" name="gender" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="SeniorCitizen">Senior Citizen (0: No, 1: Yes)</label>
+                <input type="number" id="SeniorCitizen" name="SeniorCitizen" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="Partner">Partner (0: No, 1: Yes)</label>
+                <input type="number" id="Partner" name="Partner" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="Dependents">Dependents (0: No, 1: Yes)</label>
+                <input type="number" id="Dependents" name="Dependents" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="tenure">Tenure (months)</label>
+                <input type="number" id="tenure" name="tenure" min="0" required>
+            </div>
+            <div>
+                <label for="PhoneService">Phone Service (0: No, 1: Yes)</label>
+                <input type="number" id="PhoneService" name="PhoneService" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="MultipleLines">Multiple Lines</label>
+                <select id="MultipleLines" name="MultipleLines" required>
+                    <option value="No phone service">No phone service</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+            <div>
+                <label for="InternetService">Internet Service</label>
+                <select id="InternetService" name="InternetService" required>
+                    <option value="DSL">DSL</option>
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div>
+                <label for="OnlineSecurity">Online Security</label>
+                <select id="OnlineSecurity" name="OnlineSecurity" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="OnlineBackup">Online Backup</label>
+                <select id="OnlineBackup" name="OnlineBackup" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="DeviceProtection">Device Protection</label>
+                <select id="DeviceProtection" name="DeviceProtection" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="TechSupport">Tech Support</label>
+                <select id="TechSupport" name="TechSupport" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="StreamingTV">Streaming TV</label>
+                <select id="StreamingTV" name="StreamingTV" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="StreamingMovies">Streaming Movies</label>
+                <select id="StreamingMovies" name="StreamingMovies" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                </select>
+            </div>
+            <div>
+                <label for="Contract">Contract</label>
+                <select id="Contract" name="Contract" required>
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                </select>
+            </div>
+            <div>
+                <label for="PaperlessBilling">Paperless Billing (0: No, 1: Yes)</label>
+                <input type="number" id="PaperlessBilling" name="PaperlessBilling" min="0" max="1" required>
+            </div>
+            <div>
+                <label for="PaymentMethod">Payment Method</label>
+                <select id="PaymentMethod" name="PaymentMethod" required>
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                </select>
+            </div>
+            <div>
+                <label for="MonthlyCharges">Monthly Charges</label>
+                <input type="number" id="MonthlyCharges" name="MonthlyCharges" step="0.01" required>
+            </div>
+            <div>
+                <label for="TotalCharges">Total Charges</label>
+                <input type="number" id="TotalCharges" name="TotalCharges" step="0.01" required>
+            </div>
+            <button type="submit">Predict Churn</button>
+
+            {% if error %}
+                <div class="error">
+                    <p>{{ error }}</p>
+                </div>
+            {% endif %}
+
+            {% if churn_status %}
+                <div class="result">
+                    <h2>Churn Status: {{ churn_status }}</h2>
+                    <p>Churn Probability: {{ probability }}%</p>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
